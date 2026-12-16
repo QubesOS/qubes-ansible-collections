@@ -1,4 +1,4 @@
 {% for client in client_list %}
 qubes.Gpg * {{ client }} @default allow target={{ vault }}
-qubes.GpgImportKey * {{ client }} @default allow target={{ vault }}
+qubes.GpgImportKey * {{ client }} @default ask target={{ vault }}
 {% endfor %}
