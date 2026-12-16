@@ -62,6 +62,13 @@
           - "prefix + '-work' in (_gpg_policy.content | b64decode)"
           - "prefix + '-vault-gpg' in (_gpg_policy.content | b64decode)"
 
+    - name: Assert GPG policy asks before key import
+      ansible.builtin.assert:
+        that:
+          - >-
+            ('qubes.GpgImportKey * ' + prefix + '-work @default ask target=' + prefix + '-vault-gpg')
+            in (_gpg_policy.content | b64decode).splitlines()
+
 - name: Boot GPG vault qube
   hosts: localhost
   connection: ansible.builtin.local
